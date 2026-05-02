@@ -1,0 +1,290 @@
+.overview {
+  background: var(--card-bg);
+  border-radius: 1rem;
+  padding: 1.25rem 1.5rem;
+  margin: 1rem 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* ---- Info Row: time / date / weather ---- */
+.infoRow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.timeBlock {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.time {
+  font-size: 1.65rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.timezone {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.divider {
+  width: 1px;
+  height: 28px;
+  background: var(--border);
+  margin: 0 1rem;
+  flex-shrink: 0;
+}
+
+.dateBlock {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.date {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.weekday {
+  font-size: 0.9rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.locationBlock {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.weatherIcon {
+  font-size: 1.2rem;
+}
+
+.temp {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.weatherLabel {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.locationIcon {
+  font-size: 0.85rem;
+}
+
+.locationName {
+  font-size: 0.9rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ---- City selector ---- */
+.cityBlock {
+  position: relative;
+}
+
+.cityBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem 0.4rem;
+  border-radius: 0.5rem;
+  font-family: inherit;
+  transition: background 0.2s;
+  color: var(--text);
+}
+
+.cityBtn:hover {
+  background: var(--bg-secondary);
+}
+
+.cityArrow {
+  font-size: 0.6rem;
+  color: var(--text-secondary);
+}
+
+.cityPicker {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 220px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  z-index: 20;
+  overflow: hidden;
+}
+
+.citySearchInput {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.85rem;
+  outline: none;
+  font-family: inherit;
+}
+
+.citySearchInput::placeholder {
+  color: var(--text-secondary);
+}
+
+.cityHint {
+  padding: 0.75rem 0.8rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.cityList {
+  list-style: none;
+  padding: 0.25rem 0;
+  margin: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.cityOption {
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border: none;
+  background: none;
+  color: var(--text);
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.cityOption:hover {
+  background: var(--bg-secondary);
+}
+
+.cityAdmin {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.spacer {
+  flex: 1;
+  min-width: 1rem;
+}
+
+.searchInput {
+  width: 200px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.searchInput:focus {
+  border-color: var(--primary);
+}
+
+.searchInput::placeholder {
+  color: var(--text-secondary);
+}
+
+/* ---- Priority / Status Cards ---- */
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.8rem 0.5rem;
+  border-radius: 0.75rem;
+  border: 2px solid transparent;
+  background: var(--card-color, var(--bg-secondary));
+  background: var(--card-bg, var(--bg-secondary));
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.cardActive {
+  background: var(--card-bg, #fde8e8);
+  border-color: var(--card-color, #e74c3c);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.cardActiveAll {
+  background: var(--bg-secondary);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.cardIcon {
+  font-size: 1.2rem;
+}
+
+.cardLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.cardCount {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .cardGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .infoRow {
+    gap: 0.5rem;
+  }
+  .divider {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .cardGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

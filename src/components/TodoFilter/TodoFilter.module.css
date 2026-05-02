@@ -1,0 +1,21 @@
+.todo-filter {
+  display: flex;
+  gap: 8px;
+}
+
+.todo-filter__button {
+  border: 1px solid var(--border-color);
+  background: var(--panel-color);
+  color: var(--text-color);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 44px;
+}
+
+.todo-filter__button.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}

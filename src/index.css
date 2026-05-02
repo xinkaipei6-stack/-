@@ -1,0 +1,53 @@
+:root {
+  --bg-color: #f8fafc;
+  --panel-color: #ffffff;
+  --text-color: #1f2937;
+  --muted-color: #6b7280;
+  --border-color: #d1d5db;
+  --accent-color: #3b82f6;
+  --accent-soft: #dbeafe;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', 'PingFang SC', sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+body[data-theme='dark'] {
+  --bg-color: #111827;
+  --panel-color: #1f2937;
+  --text-color: #f3f4f6;
+  --muted-color: #9ca3af;
+  --border-color: #374151;
+  --accent-color: #60a5fa;
+  --accent-soft: #1e3a8a;
+}
+
+body[data-theme='cartoon'] {
+  --bg-color: #fff9c4;
+  --panel-color: #ffffff;
+  --text-color: #7c2d12;
+  --muted-color: #9a3412;
+  --border-color: #fdba74;
+  --accent-color: #f97316;
+  --accent-soft: #ffedd5;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}

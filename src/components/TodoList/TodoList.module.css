@@ -1,0 +1,219 @@
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .item {
+    background: var(--card-bg);
+    border-radius: 0.75rem;
+    margin-bottom: 0.5rem;
+    transition: all 0.2s;
+  }
+  .item:hover {
+    transform: translateX(2px);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+  .checkbox {
+    width: 1.2rem;
+    height: 1.2rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .title {
+    flex: 1;
+    font-size: 1rem;
+    word-break: break-word;
+    cursor: pointer;
+    min-width: 0;
+  }
+  .completed .title {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+  }
+  .category {
+    padding: 0.15rem 0.6rem;
+    font-size: 0.75rem;
+    border-radius: 1rem;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .priority {
+    padding: 0.15rem 0.6rem;
+    font-size: 0.7rem;
+    border-radius: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .priority.high {
+    background: #fde8e8;
+    color: #c62828;
+  }
+  .priority.medium {
+    background: #fff3e0;
+    color: #e65100;
+  }
+  .priority.low {
+    background: #e8f5e9;
+    color: #2e7d32;
+  }
+  .expandBtn {
+    background: none;
+    border: none;
+    font-size: 0.7rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    padding: 0.2rem;
+    flex-shrink: 0;
+    transition: color 0.2s;
+  }
+  .expandBtn:hover {
+    color: var(--primary);
+  }
+  .deleteBtn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    flex-shrink: 0;
+  }
+  .deleteBtn:hover {
+    opacity: 1;
+  }
+  /* 展开面板 */
+  .panel {
+    padding: 0 0.75rem 0.75rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .panelLabel {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-top: 0.25rem;
+  }
+  .panelInput {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+  }
+  .panelInput:focus {
+    border-color: var(--primary);
+  }
+  .panelTextarea {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    resize: vertical;
+    font-family: inherit;
+    min-height: 60px;
+  }
+  .panelTextarea:focus {
+    border-color: var(--primary);
+  }
+  .imageGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .imageCard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    align-items: center;
+  }
+  .imageWrap {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .captionInput {
+    width: 80px;
+    padding: 0.15rem 0.3rem;
+    font-size: 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 0.3rem;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    text-align: center;
+  }
+  .captionInput:focus {
+    border-color: var(--primary);
+  }
+  .captionInput::placeholder {
+    color: var(--text-secondary);
+    font-size: 0.6rem;
+  }
+  .removeImgBtn {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: 0.85rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .removeImgBtn:hover {
+    background: rgba(231, 76, 60, 0.85);
+  }
+  .addImgBtn {
+    width: 80px;
+    height: 80px;
+    border: 2px dashed var(--border);
+    border-radius: 0.5rem;
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .addImgBtn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .empty {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-secondary);
+  }

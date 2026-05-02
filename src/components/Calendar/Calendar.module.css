@@ -1,0 +1,102 @@
+.calendar {
+  background: var(--card-bg);
+  border-radius: 1rem;
+  padding: 1rem;
+  margin-top: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+.monthLabel {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.navBtn {
+  background: none;
+  border: none;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+}
+.navBtn:hover {
+  background: var(--bg-secondary);
+  color: var(--primary);
+}
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 4px;
+}
+.weekday {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 0.3rem 0;
+}
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.weekRow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.dayCell {
+  aspect-ratio: 1;
+  border: none;
+  background: transparent;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--text);
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.dayCell:hover {
+  background: var(--bg-secondary);
+}
+.otherMonth {
+  color: var(--text-secondary);
+  opacity: 0.4;
+}
+.today {
+  background: var(--primary) !important;
+  color: white !important;
+  font-weight: 700;
+}
+.selected {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  font-weight: 600;
+}
+.todayBtn {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.4rem;
+  border: none;
+  background: var(--bg-secondary);
+  border-radius: 2rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+.todayBtn:hover {
+  background: var(--primary);
+  color: white;
+}

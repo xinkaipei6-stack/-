@@ -1,0 +1,302 @@
+:root {
+  --bg: #f8f9fa;
+  --bg-secondary: #e9ecef;
+  --card-bg: #ffffff;
+  --text: #212529;
+  --text-secondary: #6c757d;
+  --primary: #4361ee;
+  --border: #dee2e6;
+}
+
+body[data-theme="dark"] {
+  --bg: #121212;
+  --bg-secondary: #1e1e1e;
+  --card-bg: #2d2d2d;
+  --text: #e0e0e0;
+  --text-secondary: #a0a0a0;
+  --primary: #7c4dff;
+  --border: #3a3a3a;
+}
+
+body[data-theme="cartoon"] {
+  --bg: #fff9e6;
+  --bg-secondary: #ffefc0;
+  --card-bg: #fffff0;
+  --text: #5a3e1b;
+  --text-secondary: #b97f44;
+  --primary: #f4a261;
+  --border: #f0d89a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  transition: background 0.2s, color 0.2s;
+}
+
+.app-shell {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.report-btn {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: white;
+  border: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.2s, transform 0.1s;
+}
+.report-btn:hover {
+  filter: brightness(1.08);
+}
+.report-btn:active {
+  transform: scale(0.97);
+}
+
+.app-title {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  font-size: 1.8rem;
+}
+.app-title-zh {
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), #a855f7);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.app-title-en {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .app-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.app-grid__left {
+  position: sticky;
+  top: 1rem;
+  align-self: start;
+}
+
+.app-grid__right {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.todo-input-card {
+  background: var(--card-bg);
+  border-radius: 1rem;
+  padding: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.todo-input-card input {
+  flex: 1;
+  padding: 0.75rem 1.2rem;
+  border: 2px solid var(--border);
+  border-radius: 2rem;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1.05rem;
+  outline: none;
+  transition: 0.2s;
+}
+.todo-input-card input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+}
+.todo-input-card select {
+  padding: 0.65rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 2rem;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  min-width: 85px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.todo-input-card select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+}
+.todo-input-card button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.65rem 1.5rem;
+  border-radius: 2rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+.todo-input-card button:hover {
+  filter: brightness(1.05);
+}
+
+/* 报告日期选择弹窗 */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: var(--card-bg);
+  border-radius: 1rem;
+  padding: 1.5rem 2rem;
+  min-width: 380px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.modal-content h3 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.modal-date-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.modal-date-row label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.modal-date-row input[type="date"] {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.modal-date-row input[type="date"]:focus {
+  border-color: var(--primary);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.modal-btn {
+  padding: 0.5rem 1.25rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.modal-btn.cancel {
+  background: var(--bg-secondary);
+  color: var(--text);
+}
+
+.modal-btn.confirm {
+  background: var(--primary);
+  color: white;
+}
+
+.modal-btn:hover {
+  filter: brightness(1.05);
+}
+
+/* Auth */
+.auth-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+}
+
+.user-email {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logout-btn {
+  background: var(--bg-secondary);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.4rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.logout-btn:hover {
+  background: #ef4444;
+  color: white;
+  border-color: #ef4444;
+}
